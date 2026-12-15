@@ -5,3 +5,13 @@ __pycache__/
 # Claude / Orca が symlink の参照先に作るバックアップと端末固有設定
 stow/claude/.claude/settings.json.bak
 stow/claude/.claude/settings.machine.json
+
+# fish と fisher が ~/.config/fish (stow で repo へ symlink) に書き込むランタイム生成物。
+# 手書きの function と混ざらないよう、fisher 本体のファイルだけを名前で除外する。
+# fish_plugins に plugin を追加したら、その plugin が入れるファイルもここに追記する。
+stow/fish/.config/fish/fish_variables
+stow/fish/.config/fish/functions/fisher.fish
+stow/fish/.config/fish/completions/fisher.fish
+
+# ~/.config/git は repo への symlink のため、端末固有の credential 等を置く config.local が repo 内にできる
+stow/git/.config/git/config.local

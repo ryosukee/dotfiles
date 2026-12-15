@@ -1,20 +1,10 @@
 tap "auth0/auth0-cli"
 tap "d-kuro/tap"
-tap "eddieantonio/eddieantonio"
-tap "hamed-elfayome/claude-usage"
-tap "homebrew/cask-drivers"
-tap "homebrew/cask-fonts"
 tap "manaflow-ai/cmux"
 # Run your GitHub Actions locally
 brew "act"
-# Color management engine supporting ICC profiles
-brew "little-cms2"
-# C library implementing the SSH2 protocol
-brew "libssh2"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
-# Core application library for C
-brew "glib"
 # CLI tool for Cloudflare Workers
 brew "cloudflare-wrangler"
 # Cloudflare Tunnel client (formerly Argo Tunnel)
@@ -31,8 +21,6 @@ brew "ffmpeg"
 brew "fish"
 # Command-line fuzzy finder written in Go
 brew "fzf"
-# Toolkit for image loading and pixel buffer manipulation
-brew "gdk-pixbuf"
 # GitHub command-line tool
 brew "gh"
 # Remote repository management made easy
@@ -45,32 +33,12 @@ brew "git-delta"
 brew "git-lfs"
 # Blazing fast terminal-ui for git written in rust
 brew "gitui"
-# International domain name library (IDNA2008, Punycode and TR46)
-brew "libidn2"
-# Validating, recursive, caching DNS resolver
-brew "unbound"
-# GNU Transport Layer Security (TLS) Library
-brew "gnutls"
-# OpenType text shaping engine
-brew "harfbuzz"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
-# Framework for layout and rendering of i18n text
-brew "pango"
 # Command-driven, interactive function plotting
 brew "gnuplot"
-# Generate introspection data for GObject libraries
-brew "gobject-introspection"
-# Library for manipulating JPEG-2000 images
-brew "jasper"
-# Image manipulation
-brew "netpbm"
-# Library to render SVG files using Cairo
-brew "librsvg"
 # Graph visualization software from AT&T and Bell Labs
 brew "graphviz"
-# GNU Ubiquitous Intelligent Language for Extensions
-brew "guile"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Lightweight and flexible command-line JSON processor
@@ -85,16 +53,8 @@ brew "kubectx"
 brew "kustomize"
 # Simple terminal UI for git commands
 brew "lazygit"
-# Image processing and image analysis library
-brew "leptonica"
-# Subtitle renderer for the ASS/SSA subtitle format
-brew "libass"
-# Blu-Ray disc playback library for media players like VLC
-brew "libbluray"
 # Provides library functionality for FIDO U2F & FIDO 2.0, including USB
 brew "libfido2"
-# YAML Parser
-brew "libyaml"
 # License list generator of all your dependencies for iOS applications
 brew "licenseplist"
 # Clone of ls with colorful output, file type icons, and more
@@ -115,30 +75,16 @@ brew "mpv"
 brew "mysql"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-# HTTP/2 C Library
-brew "nghttp2"
 # Network Kanji code conversion Filter (NKF)
 brew "nkf"
 # Port scanning utility for large networks
 brew "nmap"
-# 7-Zip (high compression file archiver) implementation
-brew "p7zip"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.10"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.11"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.8"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.9"
 # Safe, concurrent, practical language
 brew "rust"
 # 7-Zip is a file archiver with a high compression ratio
 brew "sevenzip"
-# Secure Reliable Transport
-brew "srt"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
@@ -151,8 +97,6 @@ brew "terraform"
 brew "tesseract"
 # Text interface for Git repositories
 brew "tig"
-# Terminal multiplexer
-brew "tmux"
 # Executes a program periodically, showing output fullscreen
 brew "watch"
 # Library to create, extract, and modify Windows Imaging files

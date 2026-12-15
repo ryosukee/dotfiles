@@ -49,15 +49,27 @@ ghq get ryosukee/dotfiles
 brew install stow
 brew bundle --file="$(ghq root)/github.com/ryosukee/dotfiles/Brewfile"
 
-# 3. 既存設定をバックアップ (必要な場合)
+# 3. stow と衝突する既存設定を処理する
+#    `stow -n -v ...` (手順 4 のコマンドに -n -v を付けた dry run) で衝突を洗い出し、
+#    ファイルごとに中身を確認して「置き換え (削除)」「退避」「必要な内容を stow 側へ移す」のどれにするか決める。
+#    クリーンな Mac でも ~/.zshrc と ~/.claude/settings.json は既にあることが多い。退避する例:
 mv ~/.config/nvim ~/.config/nvim.bak
 mv ~/.config/fish ~/.config/fish.bak
 mv ~/.config/git/config ~/.config/git/config.bak
 
+mv ~/.zshrc ~/.zshrc.bak
+mv ~/.claude/settings.json ~/.claude/settings.json.bak
+
 # 4. symlink を作成
+# ~/.codex が無いと stow がディレクトリごと symlink にし、
+# Codex が書く config.toml が repo 内に作られるため先に作る
+mkdir -p ~/.codex ~/.config
 cd "$(ghq root)/github.com/ryosukee/dotfiles"
-stow -d stow -t ~ nvim git fish shell lazygit tig bin codex mise herdr yazi
+stow -d stow -t ~ nvim git fish shell lazygit tig bin codex mise herdr yazi ghostty
 stow --no-folding -d stow -t ~ claude
+
+# mise の global tools をインストール
+mise install
 
 # Claude Code と Codex でユーザー共通 skill を共有
 /bin/sh scripts/setup-shared-skills.sh
@@ -65,8 +77,17 @@ stow --no-folding -d stow -t ~ claude
 # 5. nvim プラグインをインストール (初回起動で自動)
 nvim
 
-# 6. fish プラグインをインストール
-fisher update
+# 6. fish プラグインをインストール (fisher 未導入の初回は fisher 自体を取得して実行)
+fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update'
+
+# 7. GitHub 認証と commit 署名鍵 (git config は ~/.ssh/id_ed25519_signing.pub で SSH 署名する)
+gh auth login -s admin:ssh_signing_key
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_signing
+gh ssh-key add ~/.ssh/id_ed25519_signing.pub --type signing --title "signing key ($(scutil --get LocalHostName))"
+# https remote の認証を gh に任せる。~/.config/git は repo への symlink なので
+# gh auth setup-git (共有 config を書き換える) ではなく stow 管理外の config.local に書く
+git config --file ~/.config/git/config.local 'credential.https://github.com.helper' ''
+git config --file ~/.config/git/config.local --add 'credential.https://github.com.helper' '!gh auth git-credential'
 ```
 
 Claude Code の端末固有設定と起動引数は、
@@ -142,7 +163,6 @@ fish -lic 'mise current; and go version; and node --version; and mise -C /path/t
 | bat | cat の代替 (シンタックスハイライト) | `brew install bat` |
 | lsd | ls の代替 (アイコン, カラー) | `brew install lsd` |
 | fzf | ファジーファインダー | `brew install fzf` |
-| peco | インタラクティブフィルタ | `brew install peco` |
 | yazi | ターミナルファイルマネージャ (Rust, 画像プレビュー対応) | `brew install yazi` |
 | fd | find の代替 (yazi のバックエンド) | `brew install fd` |
 | ripgrep | grep の代替 (yazi のバックエンド) | `brew install ripgrep` |
@@ -209,10 +229,10 @@ Python のテストディレクトリ名では `-` を `_` に置き換える。
 
 | キー / コマンド | 機能 |
 | --- | --- |
-| `Ctrl+G` | git branch を peco で選択して checkout |
-| `Ctrl+H` | ghq リポジトリを peco で選択して cd |
-| `Ctrl+T` | git worktree を peco で選択して cd |
-| `Ctrl+R` | コマンド履歴を peco で検索 |
+| `Ctrl+G` | git branch を fzf で選択して checkout |
+| `Ctrl+H` | ghq リポジトリを fzf で選択して cd |
+| `Ctrl+T` | git worktree を fzf で選択して cd |
+| `Ctrl+R` | コマンド履歴を fzf で検索 |
 | `y` | yazi 起動、終了時に yazi 内の cwd に fish を cd |
 
 ### シークレット (API キー等)
