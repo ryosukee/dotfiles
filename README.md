@@ -16,6 +16,7 @@ dotfiles/
 │   ├── nvim/      # Neovim (LazyVim)
 │   ├── git/       # gitconfig, gitignore
 │   ├── fish/      # Fish shell
+│   ├── starship/  # starship のプロンプト
 │   ├── shell/     # login zsh / bash と対話 shell の mise 初期化
 │   ├── lazygit/   # lazygit (delta 連携)
 │   ├── tig/       # tig
@@ -65,7 +66,7 @@ mv ~/.claude/settings.json ~/.claude/settings.json.bak
 # Codex が書く config.toml が repo 内に作られるため先に作る
 mkdir -p ~/.codex ~/.config
 cd "$(ghq root)/github.com/ryosukee/dotfiles"
-stow -d stow -t ~ nvim git fish shell lazygit tig bin codex mise herdr yazi ghostty
+stow -d stow -t ~ nvim git fish starship shell lazygit tig bin codex mise herdr yazi ghostty
 stow --no-folding -d stow -t ~ claude
 
 # mise の global tools をインストール
