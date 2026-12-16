@@ -44,6 +44,9 @@ dotfiles/
 
 ```bash
 # 1. clone
+# GHQ_ROOT は fish の設定 (config.fish) で ~/ghq_root にしている。
+# fish の設定が入る前は ghq の既定 ~/ghq に clone されるため、明示する
+export GHQ_ROOT="$HOME/ghq_root"
 ghq get ryosukee/dotfiles
 
 # 2. stow と依存ツールをインストール
